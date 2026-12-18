@@ -1,4 +1,4 @@
-# Grok English
+# Kids English App
 
 A voice-first English learning app for Hebrew-speaking kids (about 6-8) who can't read English yet. Every English word is spoken aloud, and the child answers by tapping pictures labeled in Hebrew.
 
