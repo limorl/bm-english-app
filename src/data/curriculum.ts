@@ -308,7 +308,7 @@ export const UNITS: Unit[] = [
   {
     id: "exam-prep",
     titleEn: "Exam prep",
-    titleHe: "הכנה למבחן",
+    titleHe: "הכנה למבחן - דצמבר 2026",
     emoji: "📝",
     accent: "#e64980",
     words: [],

@@ -126,7 +126,7 @@ export function Home({
         <span className="unit-emoji">📝</span>
         <span className="unit-title">Exam prep</span>
         <span className="he unit-he" lang="he" dir="rtl">
-          הכנה למבחן
+          הכנה למבחן - דצמבר 2026
         </span>
         <Stars value={progress.stars["exam-prep"] ?? 0} size="sm" />
         <span className="course-meta">{EXAM_WORDS.length} words · מילים</span>

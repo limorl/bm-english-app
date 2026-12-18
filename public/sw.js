@@ -1,4 +1,4 @@
-const CACHE = "grok-english-v1";
+const CACHE = "english-fun-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

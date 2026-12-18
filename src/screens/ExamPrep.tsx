@@ -102,7 +102,7 @@ export function ExamPrep({
         <div className="play-titles">
           <strong>📝 Exam prep</strong>
           <span className="he" lang="he" dir="rtl">
-            הכנה למבחן
+            הכנה למבחן - דצמבר 2026
           </span>
         </div>
         <Stars value={stars} size="sm" />

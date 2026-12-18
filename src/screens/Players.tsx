@@ -17,7 +17,7 @@ export function PlayerSelect({
   return (
     <div className="screen players-screen">
       <header className="hero">
-        <p className="eyebrow">Grok English</p>
+        <p className="eyebrow">English Fun</p>
         <h1>Who is playing?</h1>
         <p className="he" lang="he" dir="rtl">
           מי משחק?
