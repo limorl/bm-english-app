@@ -1,61 +1,57 @@
 # Grok English
 
-A kid-friendly English learning app for a Hebrew-speaking boy (about 6-8).
-Mac is for development. The kid plays on an iPad (Safari, Add to Home Screen).
+A voice-first English learning app for Hebrew-speaking kids (about 6-8) who can't read English yet. Every English word is spoken aloud, and the child answers by tapping pictures labeled in Hebrew.
 
-No account, no server. Progress is stored in the iPad browser, per username, so a friend can play on the same iPad without wiping the first child's stars.
+No account and no server. Progress is saved in the browser on the device the child plays on, per player name, so friends or siblings can share one device without wiping each other's stars.
 
-## Run on a Mac (development)
+## Option 1: Play from the link (easiest)
 
-Install and start the dev server:
+Nothing to install. Open the app in a browser:
 
+**https://limorl.github.io/bm-english-app/**
+
+On an iPad or iPhone, you can add it to the home screen so it opens like an app:
+
+1. Open the link in Safari.
+2. Tap Share, then **Add to Home Screen**.
+3. Open it from the home screen icon.
+
+Tips:
+
+- Turn Silent Mode off and the volume up so the words can be heard.
+- Progress stays on that device and browser. Clearing Safari's website data resets it.
+- After an update, close and reopen the app to get the newest version.
+
+## Option 2: Clone and run on your computer
+
+You need [Node.js](https://nodejs.org/) 20 or later and git.
+
+    git clone https://github.com/limorl/bm-english-app.git
+    cd bm-english-app
     npm install
     npm run dev
 
-Open the local URL Vite prints (usually http://localhost:5173).
+Open the local URL it prints (usually http://localhost:5173).
 
-Production build:
+To build the static site (output goes to `dist/`):
 
     npm run build
     npm run preview
 
-Progress is saved in the browser (localStorage). Clearing Safari data for this site resets it.
-
-## Play on iPad
-
-This is a PWA, not an App Store or Xcode app.
-
-1. Put the dist folder on https (GitHub Pages later: Settings, Pages).
-2. On the iPad, open the site in Safari (not Chrome).
-3. Tap Share, then Add to Home Screen.
-4. Open English from the home screen. It runs fullscreen-ish, with big tap targets.
-
-Notes:
-
-- Speech (tap-to-hear) uses the iPad Web Speech voice. Keep Silent Mode off and volume up.
-- Progress stays on that iPad, in Safari, per player name. Switching player does not overwrite another kid.
-- A new username starts at level 1 with empty words.
-- If you test on a Mac, use responsive mode around 1024x768 and 1080x810.
-
-Optional later: wrap it in Capacitor for the App Store. Not needed. PWA is the product.
+Every push to `main` publishes the site to GitHub Pages automatically (see `.github/workflows/deploy.yml`).
 
 ## How it works
 
-- Who is playing? Pick a saved name or New player.
-- Home: continue, units with stars, extra games, switch player.
-- Each unit: Learn (listen + picture), Play (listen-and-tap / match), Quiz.
-- Games: listen-and-tap, picture matching, memory pairs.
-- Hebrew helper text fades as a word is mastered. Wrong answers are try again, never a fail screen.
-- For grown-ups: hold the link on Home. See words, accuracy, streak. Reset or remove this player only (with confirmation).
+- **Who is playing?** Pick a saved name or create a new player, with an avatar and color.
+- **Home:** continue where you left off, choose a unit, play extra games, or switch player.
+- **Each level:** Learn (hear the word and see the picture), Play (listen-and-tap, matching), then Quiz with a score at the end. You can skip straight to the quiz.
+- **Hebrew helper text** under new words fades as the child masters them. Wrong answers mean "try again", never a fail screen.
+- **For grown-ups:** hold the link on Home to see words, accuracy and streak, or to reset one player.
 
 ## Units
 
-1. Hello (greetings, yes/no, my name)
-2. Numbers 1-10
-3. Colors
-4. Animals
-5. Family
-6. Food
-7. Body parts
-8. Common verbs
-9. Simple phrases
+1. **Me:** greetings, numbers, colors, animals, family, food, body, verbs, simple phrases.
+2. **Home:** rooms, clothes, morning routine, phrases, and a spoken teacher-kid chat at the end.
+3. **Exam prep:** 124 words from a first English exam. The word plays automatically (tap the speaker to hear it again), the child picks the matching picture out of 4, sees a score at the end, and redoes the missed words until all are correct. Each new unit unlocks as the previous one is completed; Exam prep is open from the start.
+
+Audio uses recorded voice clips in `public/audio/`, falling back to the browser's speech voice when a clip is missing.
