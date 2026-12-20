@@ -22,6 +22,16 @@ Tips:
 - Progress stays on that device and browser. Clearing Safari's website data resets it.
 - After an update, close and reopen the app to get the newest version.
 
+## Supported devices & browsers
+
+The app works in any modern browser. For the **Exam prep speaking mode** (speech recognition via the browser's Web Speech API), use one of these with a microphone and an internet connection:
+
+- **iPad / iPhone:** Safari (iPadOS / iOS 14.5+, including Add to Home Screen)
+- **Mac:** Safari, Chrome, or Edge
+- **Windows:** Chrome or Edge
+
+Firefox is not supported for speaking mode (listening and picture exercises still work).
+
 ## Option 2: Clone and run on your computer
 
 You need [Node.js](https://nodejs.org/) 20 or later and git.
@@ -52,6 +62,6 @@ Every push to `main` publishes the site to GitHub Pages automatically (see `.git
 
 1. **Me:** greetings, numbers, colors, animals, family, food, body, verbs, simple phrases.
 2. **Home:** rooms, clothes, morning routine, phrases, and a spoken teacher-kid chat at the end.
-3. **Exam prep:** 124 words from a first English exam. The word plays automatically (tap the speaker to hear it again), the child picks the matching picture out of 4, sees a score at the end, and redoes the missed words until all are correct. Each new unit unlocks as the previous one is completed; Exam prep is open from the start.
+3. **Exam prep:** 124 words from a first English exam, with two modes: **listen and pick** (hear the word and pick the matching picture out of 4) or **speak the word** (see the picture, say the English word aloud, with a speaker button anytime to hear it). Both modes show a score at the end and let the child redo missed words until all are correct. Each new unit unlocks as the previous one is completed; Exam prep is open from the start.
 
 Audio uses recorded voice clips in `public/audio/`, falling back to the browser's speech voice when a clip is missing.

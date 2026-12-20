@@ -3,12 +3,14 @@ import { EXAM_PARTS, EXAM_UNIT_ID, EXAM_WORDS } from "../data/exam";
 import { shuffle } from "../data/utils";
 import { speakEnglish } from "../audio/speech";
 import { WordArt } from "../illustrations/WordArt";
+import { ExamSpeakQuestion } from "./ExamSpeakQuestion";
 import { Stars } from "../components/Stars";
 import { Confetti } from "../components/Confetti";
 import { awardStars, recordAnswer } from "../storage/progress";
 import type { Progress, Word } from "../types";
 
 type Stage = "menu" | "round" | "end";
+type Mode = "listen" | "speak";
 
 interface RoundState {
   words: Word[];
@@ -39,6 +41,7 @@ export function ExamPrep({
   onHome: () => void;
 }) {
   const [stage, setStage] = useState<Stage>("menu");
+  const [mode, setMode] = useState<Mode>("listen");
   const [partWords, setPartWords] = useState<Word[]>(EXAM_WORDS);
   const [round, setRound] = useState<RoundState>({ words: [], retry: false });
   const [index, setIndex] = useState(0);
@@ -109,10 +112,27 @@ export function ExamPrep({
       </header>
 
       {stage === "menu" ? (
-        <ExamMenu stars={stars} onAll={startAll} onPart={(words) => startPart(words)} />
+        <ExamMenu
+          stars={stars}
+          mode={mode}
+          onMode={setMode}
+          onAll={startAll}
+          onPart={(words) => startPart(words)}
+        />
       ) : null}
 
-      {stage === "round" && round.words[index] ? (
+      {stage === "round" && round.words[index] && mode === "speak" ? (
+        <ExamSpeakQuestion
+          key={"s-" + (round.retry ? "r-" : "f-") + index + "-" + round.words[index].id}
+          word={round.words[index]}
+          index={index}
+          total={round.words.length}
+          retry={round.retry}
+          onResult={(ok) => handleAnswer(round.words[index], ok)}
+        />
+      ) : null}
+
+      {stage === "round" && round.words[index] && mode === "listen" ? (
         <ExamQuestion
           key={(round.retry ? "r-" : "f-") + index + "-" + round.words[index].id}
           word={round.words[index]}
@@ -131,6 +151,7 @@ export function ExamPrep({
           total={partWords.length}
           missed={stillMissed}
           stars={stars}
+          mode={mode}
           onRetryMissed={() => startRound(stillMissed, true, partWords)}
           onAgain={() => startRound(partWords, false, partWords)}
           onMenu={() => setStage("menu")}
@@ -143,18 +164,59 @@ export function ExamPrep({
 
 function ExamMenu({
   stars,
+  mode,
+  onMode,
   onAll,
   onPart,
 }: {
   stars: number;
+  mode: Mode;
+  onMode: (mode: Mode) => void;
   onAll: () => void;
   onPart: (words: Word[]) => void;
 }) {
   return (
     <div className="exam-menu">
-      <button type="button" className="exam-all-btn" onClick={onAll}>
+      <p className="he exam-menu-hint exam-mode-title" lang="he" dir="rtl">
+        איך מתרגלים?
+      </p>
+      <div className="exam-modes" role="radiogroup" aria-label="Practice mode">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={mode === "listen"}
+          className={"exam-mode-btn" + (mode === "listen" ? " on" : "")}
+          onClick={() => onMode("listen")}
+        >
+          <span className="exam-mode-emoji" aria-hidden>
+            🎧
+          </span>
+          <span className="he exam-mode-he" lang="he" dir="rtl">
+            שומעים ובוחרים
+          </span>
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={mode === "speak"}
+          className={"exam-mode-btn speak" + (mode === "speak" ? " on" : "")}
+          onClick={() => onMode("speak")}
+        >
+          <span className="exam-mode-emoji" aria-hidden>
+            🎤
+          </span>
+          <span className="he exam-mode-he" lang="he" dir="rtl">
+            אומרים את המילה
+          </span>
+        </button>
+      </div>
+      <button
+        type="button"
+        className={"exam-all-btn" + (mode === "speak" ? " speak" : "")}
+        onClick={onAll}
+      >
         <span className="exam-all-emoji" aria-hidden>
-          🔊
+          {mode === "speak" ? "🎤" : "🔊"}
         </span>
         <span className="he exam-all-he" lang="he" dir="rtl">
           כל המילים · {EXAM_WORDS.length}
@@ -282,6 +344,7 @@ function ExamEnd({
   total,
   missed,
   stars,
+  mode,
   onRetryMissed,
   onAgain,
   onMenu,
@@ -293,6 +356,7 @@ function ExamEnd({
   total: number;
   missed: Word[];
   stars: number;
+  mode: Mode;
   onRetryMissed: () => void;
   onAgain: () => void;
   onMenu: () => void;
@@ -364,7 +428,7 @@ function ExamEnd({
       <div className="row-actions">
         {!allDone ? (
           <button type="button" className="btn primary exam-retry-btn" onClick={onRetryMissed}>
-            🔁 ננסה שוב את המילים שטעיתי
+            {mode === "speak" ? "🔁 ננסה שוב את המילים שלא הצלחתי" : "🔁 ננסה שוב את המילים שטעיתי"}
           </button>
         ) : (
           <button type="button" className="btn primary" onClick={onAgain}>
