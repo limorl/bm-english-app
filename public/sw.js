@@ -1,4 +1,4 @@
-const CACHE = "english-fun-v2";
+const CACHE = "english-fun-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
